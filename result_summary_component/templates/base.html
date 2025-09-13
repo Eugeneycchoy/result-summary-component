@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Frontend Mentor Results Summary Component{% endblock %}">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    
+    <title>{% block title %}Frontend Mentor | Results Summary Component{% endblock %}</title>
+    
+    <!-- Google Fonts - Hanken Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Django Tailwind CSS -->
+    {% load tailwind_tags %}
+    {% tailwind_css %}
+    
+    {% block extra_css %}{% endblock %}
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col font-['Hanken_Grotesk'] text-lg font-medium bg-slate-100 text-slate-700">
+    <main class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-screen-xl mx-auto">
+            {% block content %}
+            <!-- Page content goes here -->
+            {% endblock %}
+        </div>
+    </main>
+    
+    <footer class="text-xs text-center p-4 bg-white mt-auto">
+        Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Frontend Mentor</a>. 
+        Coded by <a href="#" target="_blank" rel="noopener" class="text-blue-600 hover:underline">{% block author %}Your Name Here{% endblock %}</a>.
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
